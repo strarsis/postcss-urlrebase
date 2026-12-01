@@ -56,5 +56,16 @@ Should already host-relative URLs (as `/images/test.jpg` (URL starts with `/`)) 
 
 Fragment-only and empty `url()` values are left unchanged.
 
+## Releasing (maintainers)
+
+Releases are published to npm by GitHub Actions (`.github/workflows/release.yml`)
+via npm trusted publishing, with provenance. No npm token is stored in the repository.
+
+1. Update `CHANGELOG.md` and bump the version: `npm version patch|minor|major` (creates the `vX.Y.Z` tag).
+2. Push the commit and the tag: `git push --follow-tags`.
+3. Create a GitHub release for the tag (`gh release create vX.Y.Z --notes-from-tag` or via the web UI).
+
+The workflow runs the tests, checks that the tag matches `package.json` and publishes.
+A manual run (`workflow_dispatch`) does a dry run by default.
 
 [official docs]: https://github.com/postcss/postcss#usage
