@@ -23,7 +23,16 @@ module.exports = (opts) => {
           return
         }
 
-        const urlVal = node.nodes[0].value
+        const urlNode = node.nodes[0]
+        if (!urlNode) {
+          return false
+        }
+
+        const urlVal = urlNode.value
+        // Fragment-only URLs refer to the current document, and empty URLs have nothing to rebase.
+        if (urlVal === '' || urlVal.startsWith('#')) {
+          return false
+        }
 
         // bases relative URLs with rootUrl
         const basedUrl = new URL(urlVal, opts.rootUrl)

@@ -54,5 +54,7 @@ The root URL to which the existing URLs should be based to.
 #### `skipHostRelativeUrls` (optional (default: `true`))
 Should already host-relative URLs (as `/images/test.jpg` (URL starts with `/`)) be skipped?
 
+Fragment-only and empty `url()` values are left unchanged.
+
 
 [official docs]: https://github.com/postcss/postcss#usage

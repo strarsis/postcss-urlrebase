@@ -57,6 +57,46 @@ it('rewrites multiple simple URLs in one declaration', async () => {
   )
 })
 
+it('does not rebase fragment-only URLs', async () => {
+  await run(
+    `.test{ filter: url(#blur) url("filters.svg#blur") url('#shadow'); }`,
+    `.test{ filter: url(#blur) url("https://example.com/theme/filters.svg#blur") url('#shadow'); }`,
+    { rootUrl: 'https://example.com/theme/style.css' }
+  )
+})
+
+it('preserves whitespace in fragment-only URLs', async () => {
+  await run(
+    `.test{ filter: url( "#a" ); }`,
+    `.test{ filter: url( "#a" ); }`,
+    { rootUrl: 'https://example.com/theme/style.css' }
+  )
+})
+
+it('leaves an empty url() unchanged', async () => {
+  await run(
+    `.test{ background: url(); }`,
+    `.test{ background: url(); }`,
+    { rootUrl: 'https://example.com/theme/style.css' }
+  )
+})
+
+it('leaves url("") unchanged', async () => {
+  await run(
+    `.test{ background: url(""); }`,
+    `.test{ background: url(""); }`,
+    { rootUrl: 'https://example.com/theme/style.css' }
+  )
+})
+
+it('rebases only relative URLs in a mixed declaration', async () => {
+  await run(
+    `.test{ mask: url(#m), url(img/a.png); }`,
+    `.test{ mask: url(#m), url(https://example.com/theme/img/a.png); }`,
+    { rootUrl: 'https://example.com/theme/style.css' }
+  )
+})
+
 
 it('skips what is not an URL', async () => {
   await run(

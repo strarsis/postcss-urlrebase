@@ -2,6 +2,9 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+- Leave fragment-only and empty `url()` values unchanged.
+
 ## v1.4.0
 - Remove unnecessary `url` import.
 
