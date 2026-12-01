@@ -2,8 +2,8 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## Unreleased
-- Leave fragment-only and empty `url()` values unchanged.
+## v1.4.1
+- Leave fragment-only and empty `url()` values unchanged ([#3](https://github.com/strarsis/postcss-urlrebase/pull/3), thanks [@Aditya-linux](https://github.com/Aditya-linux)).
 
 ## v1.4.0
 - Remove unnecessary `url` import.
